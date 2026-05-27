@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaTech – INFINITY-GRID Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR (CSS Checkbox Hack) ===== -->
+  <header class="navbar">
+    <div class="nav-container">
+
+      <!-- Checkbox oculto que controla el menú -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+      <!-- Logo -->
+      <div class="nav-logo">
+        <span class="logo-icon">🌊</span>
+        <span class="logo-text">AquaTech</span>
+      </div>
+
+      <!-- Icono hamburger (label del checkbox) - usa sprite -->
+      <label for="nav-toggle" class="nav-burger" aria-label="Abrir menú">
+        <span class="sprite sprite-menu"></span>
+      </label>
+
+      <!-- Menú de navegación -->
+      <nav class="nav-menu">
+        <!-- Icono close (label dentro del menú) - usa sprite -->
+        <label for="nav-toggle" class="nav-close" aria-label="Cerrar menú">
+          <span class="sprite sprite-close"></span>
+        </label>
+        <ul>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#metricas">Métricas IoT</a></li>
+          <li><a href="#alertas">Alertas</a></li>
+          <li><a href="#reportes">Reportes</a></li>
+          <li><a href="#config">Configuración</a></li>
+        </ul>
+      </nav>
+
+      <!-- Overlay para cerrar al hacer click fuera -->
+      <label for="nav-toggle" class="nav-overlay"></label>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT (Flexbox) ===== -->
+  <main class="main-wrapper" id="dashboard">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-badge">● SISTEMA EN VIVO</p>
+        <h1 class="hero-title">INFINITY-GRID</h1>
+        <p class="hero-subtitle">Monitoreo de Calidad del Agua · Tiempo Real</p>
+        <div class="hero-meta">
+          <span class="meta-item">📍 Estanque Central A3</span>
+          <span class="meta-item">🕐 Actualizado: <span id="hora">--:--:--</span></span>
+          <span class="meta-item status-ok">✓ Todos los sensores activos</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring ring-2"></div>
+        <div class="pulse-ring ring-3"></div>
+        <div class="globe-icon">💧</div>
+      </div>
+    </section>
+
+    <!-- ===== MÉTRICAS IoT – CSS GRID ===== -->
+    <section class="metricas-section" id="metricas">
+      <h2 class="section-title">Métricas IoT</h2>
+      <p class="section-desc">Lecturas en tiempo real de los sensores desplegados</p>
+
+      <div class="cards-grid">
+
+        <!-- Card pH -->
+        <article class="card card-ph">
+          <div class="card-header">
+            <span class="card-icon">⚗️</span>
+            <span class="card-label">Nivel de pH</span>
+            <span class="card-status status-normal">NORMAL</span>
+          </div>
+          <div class="card-value">
+            <span class="value-number">7.4</span>
+            <span class="value-unit">pH</span>
+          </div>
+          <div class="card-bar">
+            <div class="bar-track">
+              <div class="bar-fill bar-ph" style="width: 74%"></div>
+            </div>
+            <div class="bar-labels">
+              <span>0</span><span>Óptimo: 6.5–8.5</span><span>14</span>
+            </div>
+          </div>
+          <p class="card-note">↑ +0.2 en las últimas 2h</p>
+        </article>
+
+        <!-- Card Oxígeno -->
+        <article class="card card-o2">
+          <div class="card-header">
+            <span class="card-icon">🫧</span>
+            <span class="card-label">Oxígeno Disuelto</span>
+            <span class="card-status status-alert">ALERTA</span>
+          </div>
+          <div class="card-value">
+            <span class="value-number">5.1</span>
+            <span class="value-unit">mg/L</span>
+          </div>
+          <div class="card-bar">
+            <div class="bar-track">
+              <div class="bar-fill bar-o2" style="width: 51%"></div>
+            </div>
+            <div class="bar-labels">
+              <span>0</span><span>Óptimo: 6–9 mg/L</span><span>10</span>
+            </div>
+          </div>
+          <p class="card-note">↓ –1.3 en las últimas 2h</p>
+        </article>
+
+        <!-- Card Temperatura -->
+        <article class="card card-temp">
+          <div class="card-header">
+            <span class="card-icon">🌡️</span>
+            <span class="card-label">Temperatura</span>
+            <span class="card-status status-normal">NORMAL</span>
+          </div>
+          <div class="card-value">
+            <span class="value-number">22.8</span>
+            <span class="value-unit">°C</span>
+          </div>
+          <div class="card-bar">
+            <div class="bar-track">
+              <div class="bar-fill bar-temp" style="width: 60%"></div>
+            </div>
+            <div class="bar-labels">
+              <span>0°</span><span>Óptimo: 18–26°C</span><span>40°</span>
+            </div>
+          </div>
+          <p class="card-note">→ Estable en las últimas 4h</p>
+        </article>
+
+        <!-- Card Turbidez -->
+        <article class="card card-turb">
+          <div class="card-header">
+            <span class="card-icon">🔬</span>
+            <span class="card-label">Turbidez</span>
+            <span class="card-status status-normal">NORMAL</span>
+          </div>
+          <div class="card-value">
+            <span class="value-number">3.2</span>
+            <span class="value-unit">NTU</span>
+          </div>
+          <div class="card-bar">
+            <div class="bar-track">
+              <div class="bar-fill bar-turb" style="width: 32%"></div>
+            </div>
+            <div class="bar-labels">
+              <span>0</span><span>Óptimo: &lt;5 NTU</span><span>10</span>
+            </div>
+          </div>
+          <p class="card-note">↓ –0.5 en la última hora</p>
+        </article>
+
+        <!-- Card Salinidad -->
+        <article class="card card-sal">
+          <div class="card-header">
+            <span class="card-icon">🧂</span>
+            <span class="card-label">Salinidad</span>
+            <span class="card-status status-normal">NORMAL</span>
+          </div>
+          <div class="card-value">
+            <span class="value-number">28.5</span>
+            <span class="value-unit">ppt</span>
+          </div>
+          <div class="card-bar">
+            <div class="bar-track">
+              <div class="bar-fill bar-sal" style="width: 57%"></div>
+            </div>
+            <div class="bar-labels">
+              <span>0</span><span>Óptimo: 25–35 ppt</span><span>50</span>
+            </div>
+          </div>
+          <p class="card-note">→ Sin cambios en 6h</p>
+        </article>
+
+        <!-- Card Conductividad -->
+        <article class="card card-cond">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-label">Conductividad</span>
+            <span class="card-status status-critical">CRÍTICO</span>
+          </div>
+          <div class="card-value">
+            <span class="value-number">1850</span>
+            <span class="value-unit">µS/cm</span>
+          </div>
+          <div class="card-bar">
+            <div class="bar-track">
+              <div class="bar-fill bar-cond" style="width: 88%"></div>
+            </div>
+            <div class="bar-labels">
+              <span>0</span><span>Óptimo: 400–1200</span><span>2100</span>
+            </div>
+          </div>
+          <p class="card-note">↑ +420 en las últimas 3h ⚠️</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Alertas -->
+    <section class="alertas-section" id="alertas">
+      <h2 class="section-title">Alertas Activas</h2>
+      <div class="alertas-list">
+        <div class="alerta alerta-warning">
+          <span class="alerta-icon">⚠️</span>
+          <div class="alerta-info">
+            <strong>Oxígeno Disuelto bajo</strong>
+            <p>Estanque A3 – Sensor OD-07 reporta 5.1 mg/L. Revisar aireador.</p>
+          </div>
+          <span class="alerta-time">Hace 12 min</span>
+        </div>
+        <div class="alerta alerta-critical">
+          <span class="alerta-icon">🚨</span>
+          <div class="alerta-info">
+            <strong>Conductividad fuera de rango</strong>
+            <p>Estanque A3 – Valor 1850 µS/cm supera límite máximo de 1200 µS/cm.</p>
+          </div>
+          <span class="alerta-time">Hace 3 min</span>
+        </div>
+        <div class="alerta alerta-ok">
+          <span class="alerta-icon">✅</span>
+          <div class="alerta-info">
+            <strong>pH estabilizado</strong>
+            <p>Estanque B1 – pH retornó a rango óptimo tras ajuste de calcio.</p>
+          </div>
+          <span class="alerta-time">Hace 1h</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>AquaTech IoT Dashboard · INFINITY-GRID v2.0 · Universidad Don Bosco</p>
+  </footer>
+
+  <script>
+  
+    function updateClock() {
+      const el = document.getElementById('hora');
+      if (el) el.textContent = new Date().toLocaleTimeString('es-SV');
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+</body>
+</html>
